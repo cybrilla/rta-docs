@@ -1,1 +1,0 @@
-"use strict";(Array.isArray(globalThis.webpackChunkrta_docs)?globalThis.webpackChunkrta_docs:globalThis.webpackChunkrta_docs=[]).push([[8122],{8122(a,r,s){s.d(r,{createPacketServices:()=>c.$});var c=s(8484);s(184)}}]);
