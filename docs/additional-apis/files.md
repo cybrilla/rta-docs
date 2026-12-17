@@ -21,7 +21,7 @@ curl --location '{{base_url}}/poa/files' \
 |Name|Mandatory|Type|Comments|
 |-|-|-|-|
 |purpose|yes|string|Purpose of this file upload|
-|file|yes|file|File that has to be uploaded. Supported file types are - `pdf`, `jpeg`, `jpg`, `png`<br/>The file size should not be greater than 10MB.|
+|file|yes|file|File that has to be uploaded. Supported file types are - `pdf`, `jpeg`, `jpg`, `png`<br/>The file size should not be greater than 5MB.|
 
 ### Response
 ```json

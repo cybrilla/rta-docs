@@ -94,7 +94,7 @@ curl --location '{{base_url}}/v2/bank_account_lookups' \
   <TabItem value="bank_account_lookup_request_parameters" label="Request parameters">
 |Name|Mandatory|Type|Comments|
 |-|-|-|-|
-|source_ref_id|no|string|A unique identifier that could be used as a an internal reference ID at the API request source|
+|source_ref_id|yes|string|A unique identifier that could be used as a an internal reference ID at the API request source|
 |phone_number|yes|string|Phone number of the investor against which the bank account lookup has to be attempted|
 |consent|yes|hash|Details regarding the investor consent collected to lookup the data|
 
@@ -320,6 +320,21 @@ The `customer_data_lookup` object will be returned as the response.
 :::
 
 <br/>
+
+### Note on Lookup API object events
+- Events are triggered upon status changes that happen on customer data lookup object.
+- Types of events -
+	- `customer_data_lookup.failed`
+	- `customer_data_lookup.pending`
+  - `customer_data_lookup.successful`
+
+- Events are triggered upon status changes that happen on bank account data lookup object.
+- Types of events -
+	- `bank_account_lookup.failed`
+	- `bank_account_lookup.pending`
+  - `bank_account_lookup.successful`
+- For more details, check [Webhook notifications](https://fintechprimitives.com/docs/api/#webhook-notifications) page.
+
 
 :::tip[Please note]
 - Both these APIs **attempt** to fetch data from third-party sources provided they are available
