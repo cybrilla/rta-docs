@@ -26,6 +26,7 @@ The Pre Verification API lets a partner verify certain demographic information o
 |`unknown`|Next course of action cannot be determined due to unclear failure reason at KRA.|
 
 6. If `readiness.status = failed` and `readiness.code = upstream_error`, then retry the request.
+7. If `readiness.status = null` and `readiness.code = kyc_rate_limit_exceeded`, the daily limit of readiness checks for this PAN has been reached, and the investor's KYC readiness could not be determined. Pause readiness checks for this `investor_identifier` until the next calendar day (00:00 IST). Your integration must branch on this code rather than tracking counts locally, as the limit may change over time. Readiness checks that fail with `upstream_error` do not count towards the limit.
 
 ## Workflow to verify investor's bank accounts
 1. Create a Pre Verification request by providing `pan`, `name` and the list of `bank_accounts` that have to be verified. The Pre Verification will be in `accepted` state which means this request has been accepted and the internally the bank account verifications are attempted. You can use the `status` attribute to check the state of Pre Verification.
